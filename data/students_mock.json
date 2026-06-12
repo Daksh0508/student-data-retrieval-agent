@@ -1,0 +1,254 @@
+{
+  "S001": {
+    "name": "Riya Sharma",
+    "age": 20,
+    "department": "Computer Science",
+    "semester": 4,
+    "attendance": {
+      "percentage": 92,
+      "total_classes": 120,
+      "attended": 110
+    },
+    "grades": {
+      "Data Structures": "A",
+      "Operating Systems": "B+",
+      "Mathematics": "A+",
+      "Networks": "B",
+      "English": "A"
+    },
+    "cgpa": 8.7,
+    "fees_paid": true,
+    "contact": "riya.sharma@college.edu"
+  },
+  "S002": {
+    "name": "Arjun Mehta",
+    "age": 21,
+    "department": "Electronics",
+    "semester": 6,
+    "attendance": {
+      "percentage": 78,
+      "total_classes": 130,
+      "attended": 101
+    },
+    "grades": {
+      "Signals": "B",
+      "VLSI": "A",
+      "Microprocessors": "B+",
+      "Control Systems": "C+",
+      "Physics": "B"
+    },
+    "cgpa": 7.4,
+    "fees_paid": false,
+    "contact": "arjun.mehta@college.edu"
+  },
+  "S003": {
+    "name": "Priya Nair",
+    "age": 19,
+    "department": "Computer Science",
+    "semester": 2,
+    "attendance": {
+      "percentage": 96,
+      "total_classes": 100,
+      "attended": 96
+    },
+    "grades": {
+      "Programming Fundamentals": "A+",
+      "Discrete Mathematics": "A",
+      "Digital Logic": "A",
+      "Communication Skills": "B+",
+      "Environmental Science": "A"
+    },
+    "cgpa": 9.2,
+    "fees_paid": true,
+    "contact": "priya.nair@college.edu"
+  },
+  "S004": {
+    "name": "Karan Patel",
+    "age": 22,
+    "department": "Mechanical Engineering",
+    "semester": 8,
+    "attendance": {
+      "percentage": 71,
+      "total_classes": 140,
+      "attended": 99
+    },
+    "grades": {
+      "Thermodynamics": "B",
+      "Fluid Mechanics": "C+",
+      "Machine Design": "B+",
+      "CAD": "A",
+      "Industrial Management": "B"
+    },
+    "cgpa": 6.9,
+    "fees_paid": true,
+    "contact": "karan.patel@college.edu"
+  },
+  "S005": {
+    "name": "Sneha Iyer",
+    "age": 20,
+    "department": "Information Technology",
+    "semester": 4,
+    "attendance": {
+      "percentage": 88,
+      "total_classes": 120,
+      "attended": 106
+    },
+    "grades": {
+      "Database Systems": "A",
+      "Web Technologies": "A+",
+      "Computer Networks": "B+",
+      "Software Engineering": "A",
+      "Statistics": "B"
+    },
+    "cgpa": 8.4,
+    "fees_paid": true,
+    "contact": "sneha.iyer@college.edu"
+  },
+  "S006": {
+    "name": "Rahul Desai",
+    "age": 21,
+    "department": "Civil Engineering",
+    "semester": 6,
+    "attendance": {
+      "percentage": 65,
+      "total_classes": 130,
+      "attended": 85
+    },
+    "grades": {
+      "Structural Analysis": "C",
+      "Surveying": "B",
+      "Concrete Technology": "C+",
+      "Geotechnical Engineering": "B+",
+      "Transportation Engineering": "C"
+    },
+    "cgpa": 5.8,
+    "fees_paid": false,
+    "contact": "rahul.desai@college.edu"
+  },
+  "S007": {
+    "name": "Ananya Krishnan",
+    "age": 20,
+    "department": "Electronics",
+    "semester": 4,
+    "attendance": {
+      "percentage": 91,
+      "total_classes": 120,
+      "attended": 109
+    },
+    "grades": {
+      "Analog Circuits": "A",
+      "Digital Electronics": "A+",
+      "Signals and Systems": "A",
+      "Electromagnetic Theory": "B+",
+      "Mathematics": "A"
+    },
+    "cgpa": 8.9,
+    "fees_paid": true,
+    "contact": "ananya.krishnan@college.edu"
+  },
+  "S008": {
+    "name": "Vikram Singh",
+    "age": 23,
+    "department": "Computer Science",
+    "semester": 8,
+    "attendance": {
+      "percentage": 74,
+      "total_classes": 140,
+      "attended": 104
+    },
+    "grades": {
+      "Machine Learning": "B+",
+      "Cloud Computing": "A",
+      "Compiler Design": "B",
+      "Information Security": "A",
+      "Project Management": "B+"
+    },
+    "cgpa": 7.8,
+    "fees_paid": true,
+    "contact": "vikram.singh@college.edu"
+  },
+  "S009": {
+    "name": "Meera Joshi",
+    "age": 19,
+    "department": "Information Technology",
+    "semester": 2,
+    "attendance": {
+      "percentage": 83,
+      "total_classes": 100,
+      "attended": 83
+    },
+    "grades": {
+      "Programming in Python": "B+",
+      "Mathematics I": "B",
+      "Digital Fundamentals": "A",
+      "Technical Writing": "A",
+      "Physics": "B+"
+    },
+    "cgpa": 7.1,
+    "fees_paid": false,
+    "contact": "meera.joshi@college.edu"
+  },
+  "S010": {
+    "name": "Aditya Rao",
+    "age": 22,
+    "department": "Mechanical Engineering",
+    "semester": 6,
+    "attendance": {
+      "percentage": 95,
+      "total_classes": 130,
+      "attended": 124
+    },
+    "grades": {
+      "Heat Transfer": "A+",
+      "Manufacturing Processes": "A",
+      "Dynamics of Machinery": "A",
+      "Metrology": "B+",
+      "Operations Research": "A"
+    },
+    "cgpa": 9.0,
+    "fees_paid": true,
+    "contact": "aditya.rao@college.edu"
+  },
+  "S011": {
+    "name": "Pooja Verma",
+    "age": 21,
+    "department": "Civil Engineering",
+    "semester": 4,
+    "attendance": {
+      "percentage": 89,
+      "total_classes": 120,
+      "attended": 107
+    },
+    "grades": {
+      "Strength of Materials": "A",
+      "Fluid Mechanics": "B+",
+      "Engineering Geology": "A",
+      "Building Materials": "B+",
+      "Mathematics III": "A"
+    },
+    "cgpa": 8.2,
+    "fees_paid": true,
+    "contact": "pooja.verma@college.edu"
+  },
+  "S012": {
+    "name": "Nikhil Bajaj",
+    "age": 20,
+    "department": "Computer Science",
+    "semester": 4,
+    "attendance": {
+      "percentage": 60,
+      "total_classes": 120,
+      "attended": 72
+    },
+    "grades": {
+      "Data Structures": "C",
+      "Operating Systems": "C+",
+      "Mathematics": "B",
+      "Networks": "C",
+      "English": "B+"
+    },
+    "cgpa": 5.5,
+    "fees_paid": false,
+    "contact": "nikhil.bajaj@college.edu"
+  }
+}

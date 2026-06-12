@@ -1,0 +1,1 @@
+Filters raw student data based on the user's prompt. Returns only the relevant fields as a clean JSON object.

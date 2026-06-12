@@ -1,0 +1,258 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0f1f;
+  font-family: Consolas, monospace;
+}
+
+/* Base Viewport Container */
+.app {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(59, 130, 246, 0.15),
+      transparent 40%
+    ),
+    #0a0f1f;
+  transition: all 0.8s ease;
+}
+
+/* Flexbox Split Alignment */
+.app.split {
+  justify-content: center;
+  gap: 50px; /* Uniform, fixed gap between the twin canvases */
+}
+
+/* --- LEFT CANVAS: TERMINAL CONTAINER --- */
+.terminal-container {
+  width: 550px;         /* FIXED WIDTH */
+  height: 550px;        /* FIXED HEIGHT */
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.15);
+  
+  /* Internal Flex layout to anchor header and input */
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-header {
+  text-align: center;
+  font-size: 24px;
+  color: white;
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+  flex-shrink: 0;       /* Locks header in place */
+}
+
+/* FIXED SCROLL ZONE FOR LOGS */
+.terminal-output {
+  flex: 1;              /* Automatically fills available vertical space */
+  overflow-y: auto;     /* FORCES INTERNAL SCROLLBAR */
+  margin-bottom: 20px;
+  color: #22c55e;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 5px;   /* Room for scrollbar gutter */
+}
+
+.terminal-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #22c55e;
+  font-size: 22px;
+  flex-shrink: 0;       /* Locks input container in place */
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 20px;
+}
+
+/* --- RIGHT CANVAS: AGENT OUTPUT --- */
+.output-canvas {
+  width: 550px;         /* MATCHES LEFT CANVAS EXACTLY */
+  height: 550px;        /* MATCHES LEFT CANVAS EXACTLY */
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.15);
+  
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.output-canvas h2 {
+  font-size: 24px;
+  color: #3b82f6;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+  flex-shrink: 0;       /* Locks canvas title in place */
+}
+
+/* FIXED SCROLL ZONE FOR AGENT TEXT */
+.output-canvas > div {
+  flex: 1;              /* Expands text wrapper container fully */
+  overflow-y: auto !important; /* FORCES INTERNAL SCROLLBAR */
+  padding-right: 5px;
+}
+
+/* --- WEBKIT CUSTOM SCROLLBARS FOR CANVAS PARITY --- */
+.terminal-output::-webkit-scrollbar,
+.output-canvas > div::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-output::-webkit-scrollbar-track,
+.output-canvas > div::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Green scrollbar for terminal side */
+.terminal-output::-webkit-scrollbar-thumb {
+  background: rgba(34, 197, 94, 0.3);
+  border-radius: 10px;
+}
+.terminal-output::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 197, 94, 0.6);
+}
+
+/* Blue scrollbar for agent response side */
+.output-canvas > div::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 10px;
+}
+.output-canvas > div::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.6);
+}
+
+/* --- Distinct Terminal Log Item Styles --- */
+
+.log-item {
+  display: flex;
+  align-items: flex-start;
+  font-size: 16px;
+  line-height: 1.6;
+  animation: fadeInLog 0.3s ease-out forwards;
+}
+
+/* 1. USER PROMPT: Bold, high-contrast white text to stand out like a headline */
+.log-item.prompt {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 8px;
+}
+
+.prompt-prefix {
+  color: #3b82f6; /* Electric blue prompt character indicator */
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+/* 2. PIPELINE COMMANDS: Muted matrix green, slightly indented and italicized system telemetry */
+.log-item.pipeline {
+  color: #4ade80; 
+  opacity: 0.85;
+  font-style: italic;
+  padding-left: 14px;
+  font-size: 15px;
+  position: relative;
+}
+
+/* Subtle left border node connecting background pipeline loops visually */
+.log-item.pipeline::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: rgba(34, 197, 94, 0.2);
+}
+
+/* 3. ERROR LOGS: Clean crimson hue */
+.log-item.error {
+  color: #f87171;
+  font-weight: 500;
+  padding-left: 14px;
+}
+
+/* Smooth fade entry effect for incoming stream text entries */
+@keyframes fadeInLog {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.log-item.response-summary {
+  color: #3b82f6;          /* Clean accent blue matching the canvas system theme */
+  font-weight: 500;
+  padding-left: 14px;
+  margin-bottom: 20px;     /* Leaves a comfortable structural gap before the next prompt */
+  font-size: 15px;
+}
+/* --- Saved Historic Agent Output Styling --- */
+
+.log-item.agent-response {
+  width: 100%;
+  display: block;
+  padding-left: 14px;
+  margin-top: 10px;
+  margin-bottom: 25px; /* Clear breathing space before the user's next prompt entry */
+}
+
+.saved-response-box {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid #3b82f6; /* Blue indicator bar matching active theme */
+  border-radius: 4px;
+  padding: 15px;
+  width: 100%;
+}
+
+.saved-response-tag {
+  font-size: 11px;
+  color: #3b82f6;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+.saved-response-text {
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  color: #e2e8f0; /* Soft off-white for high readable text contrast */
+  white-space: pre-wrap; /* Maintains spacing/newlines from the agent markdown payload */
+  word-break: break-word;
+  line-height: 1.6;
+}
